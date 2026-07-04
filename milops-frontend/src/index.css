@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0A0C0F;
+  color: #E2E8F0;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #111418; }
+::-webkit-scrollbar-thumb { background: #1E2530; border-radius: 2px; }
+
+/* 판단 권고 색상 */
+.rec-ADVANCE     { color: #00C853; border-color: #00C853; }
+.rec-HOLD        { color: #00B4D8; border-color: #00B4D8; }
+.rec-CONSOLIDATE { color: #FFB800; border-color: #FFB800; }
+.rec-WITHDRAW    { color: #FF3B3B; border-color: #FF3B3B; }
+
+.bg-rec-ADVANCE     { background-color: rgba(0,200,83,0.12); }
+.bg-rec-HOLD        { background-color: rgba(0,180,216,0.12); }
+.bg-rec-CONSOLIDATE { background-color: rgba(255,184,0,0.12); }
+.bg-rec-WITHDRAW    { background-color: rgba(255,59,59,0.12); }
+
+/* Triage 색상 */
+.triage-위급 { color: #FF3B3B; }
+.triage-중상 { color: #FFB800; }
+.triage-경상 { color: #00C853; }
+.triage-정신적 { color: #00B4D8; }
+
+/* 펄스 인디케이터 */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+.live-dot {
+  width: 8px; height: 8px;
+  background: #00C853;
+  border-radius: 50%;
+  animation: livePulse 1.2s ease-in-out infinite;
+}
+
+/* 판단 변경 시 플래시 */
+@keyframes recFlash {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+.rec-flash { animation: recFlash 0.4s ease-out; }

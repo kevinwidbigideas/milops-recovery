@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Node
+milops-frontend/node_modules/
+milops-frontend/dist/
+milops-frontend/.env
+
+# FastAPI / runtime
+milops_graph.pkl
+debug_graph.json
+*.log
+
+# Claude Code
+.claude/
+
+# Archives
+files.zip
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
