@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
 
-from core.graph import init_graph, get_front, get_unit
+from core.graph import init_graph, get_front, get_unit, G
 from data.mock_state import get_mock_state
 from data.mock_history import MOCK_BATTLE_HISTORY
 from data.scenarios import ALL_SCENARIOS
@@ -126,6 +126,53 @@ def run_execution(front_id: str, recommendation: str):
         "recommendation": recommendation,
         "evacuation":     evac_result,
         "supply":         supply_result,
+    }
+
+
+@app.get("/state")
+def get_state():
+    """현재 온톨로지 그래프 요약 — 프론트엔드 폴링용"""
+    from core.graph import get_front_units, get_unit_personnel, get_unit_resources, get_unit_casualties
+
+    state = get_mock_state()
+    fronts_out = []
+    for front in state["fronts"]:
+        units = get_front_units(front.front_id)
+        units_out = []
+        for u in units:
+            personnel = get_unit_personnel(u.unit_id)
+            resources  = get_unit_resources(u.unit_id)
+            casualties = get_unit_casualties(u.unit_id)
+            units_out.append({
+                "unit_id":            u.unit_id,
+                "name":               u.name,
+                "echelon":            u.echelon.value,
+                "combat_effectiveness": round(u.combat_effectiveness, 2),
+                "headcount_current":  u.personnel_available,
+                "headcount_total":    u.personnel_total,
+                "personnel_summary": {
+                    "available": sum(1 for p in personnel if p.status.value == "가용"),
+                    "injured":   sum(1 for p in personnel if p.status.value == "부상"),
+                    "vacant":    sum(1 for p in personnel if p.status.value == "결원"),
+                },
+                "resources": [
+                    {"type": r.type, "pct": round(r.quantity_pct * 100, 1), "critical": r.is_critical}
+                    for r in resources
+                ],
+                "casualties_count": len(casualties),
+            })
+        fronts_out.append({
+            "front_id":           front.front_id,
+            "name":               front.name,
+            "posture":            front.posture.value if hasattr(front.posture, 'value') else str(front.posture),
+            "status":             front.status.value if hasattr(front.status, 'value') else str(front.status),
+            "relative_advantage": front.relative_advantage,
+            "units":              units_out,
+        })
+    return {
+        "graph_nodes": G.number_of_nodes(),
+        "graph_edges": G.number_of_edges(),
+        "fronts": fronts_out,
     }
 
 

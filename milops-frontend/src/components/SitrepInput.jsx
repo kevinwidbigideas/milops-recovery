@@ -14,12 +14,12 @@ const UNITS = [
 const TYPES = ['정기', '긴급', '전투완료']
 
 const DEMO_LABELS = [
-  { idx: 0, label: 'A-T1', desc: '전선A 긴급', color: 'border-danger text-danger' },
-  { idx: 1, label: 'B-T1', desc: '전선B 정기', color: 'border-info text-info' },
-  { idx: 2, label: 'A-T2', desc: '전선A 전투완료', color: 'border-warning text-warning' },
-  { idx: 3, label: 'B-T2', desc: '전선B 기습', color: 'border-danger text-danger' },
-  { idx: 4, label: 'A-T3', desc: '전선A 회복', color: 'border-success text-success' },
-  { idx: 5, label: 'B-T3', desc: '전선B 완료', color: 'border-info text-info' },
+  { idx: 0, label: 'A-T1', desc: 'RCIED 매복 긴급', color: 'border-danger text-danger' },
+  { idx: 1, label: 'B-T1', desc: 'L자형 매복 완료', color: 'border-warning text-warning' },
+  { idx: 2, label: 'A-T2', desc: '로켓 집중 포격', color: 'border-danger text-danger' },
+  { idx: 3, label: 'B-T2', desc: '탄약·유류 임계', color: 'border-info text-info' },
+  { idx: 4, label: 'A-T3', desc: '소대 진지 강습', color: 'border-danger text-danger' },
+  { idx: 5, label: 'B-T3', desc: '복합 IED 완료', color: 'border-success text-success' },
 ]
 
 export default function SitrepInput({ onResult }) {
